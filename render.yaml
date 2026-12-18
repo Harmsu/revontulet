@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: harmsun-revontulet-api
+    runtime: node
+    region: frankfurt # sama kuin muilla: UpCloudin pg_hba sallii Frankfurtin Render-osoitteet
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    # free-planilla ei ole preDeployCommandia, joten migraatio ajetaan käynnistyksessä
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSL
+        value: "true"
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD_HASH
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 30d
+      - key: CORS_ORIGIN
+        sync: false

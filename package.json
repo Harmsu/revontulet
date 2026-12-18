@@ -1,0 +1,9 @@
+{
+  "name": "harmsun-revontulet",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "cd backend && npm run test:api",
+    "test:e2e": "cd frontend && npm run test:e2e"
+  }
+}
